@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yao Wang — Applying intelligence to real-world healthcare</title>
-<meta name="description" content="Yao Wang (王尧): Senior Research Fellow at HKAI-sci, City University of Hong Kong. A decade of clinical AI systems deployed in hospitals — not just published.">
-<meta property="og:title" content="Yao Wang — Applying intelligence to real-world healthcare">
+<title>Yao Wang | Applying intelligence to real-world healthcare</title>
+<meta name="description" content="Yao Wang (王尧): Senior Research Fellow at HKAI-sci, City University of Hong Kong. A decade of clinical AI systems deployed in hospitals, not just published.">
+<meta property="og:title" content="Yao Wang | Applying intelligence to real-world healthcare">
 <meta property="og:description" content="Building AI-enabled healthcare systems that work in the real world since 2015. 17 peer-reviewed works, 7 patents, China Patent Excellence Award.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="assets/photo.jpg">
@@ -66,6 +66,27 @@ nav ul a:hover{color:#fff;text-decoration:none}
 .card p{font-size:.95rem;color:#2c3641;margin-bottom:.8rem}
 .card .punch{margin-top:auto;font-weight:600;color:var(--navy);font-size:.95rem;border-top:1px dashed var(--line);padding-top:.8rem}
 .foot{margin-top:28px;color:var(--muted);font-size:.95rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.col{display:flex;flex-direction:column;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:20px 20px 14px}
+.col>h3{font-size:1.3rem;color:var(--navy);display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.col>h3 small{font-size:.8rem;font-weight:600;color:var(--teal);letter-spacing:.02em}
+.col .rlead{color:var(--muted);font-size:.9rem;margin:10px 0 4px}
+details.item{flex:1 1 auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+details.item>summary{list-style:none;cursor:pointer;padding:12px 40px 12px 16px;position:relative}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:1.2rem;font-weight:600;color:var(--teal)}
+details.item[open]>summary::after{content:"–"}
+details.item h4{margin:0;font-size:1rem;color:var(--navy)}
+details.item.main{border:1.5px solid var(--teal)}
+details.item .role-l{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:2px}
+details.item .hl{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+details.item .body{padding:0 16px 14px;font-size:.92rem;color:#2c3641;border-top:1px dashed var(--line)}
+details.item .tag{font-size:.72rem;font-weight:600;color:var(--teal);letter-spacing:.04em;margin:.7rem 0 .3rem}
+details.item ul{margin:0;padding-left:1.1rem}
+details.item li{margin:.25rem 0}
+details.item .body p{margin:.6rem 0 0}
+details.item .punch{font-weight:600;color:var(--navy)}
+.col .foot{margin-top:12px;font-size:.82rem}
 
 /* ai section */
 .eras{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:8px}
@@ -116,7 +137,7 @@ nav ul a:hover{color:#fff;text-decoration:none}
 footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;padding:20px 0 28px;border-top:1px solid rgba(255,255,255,.08)}
 
 @media (max-width:900px){
-  .cards{grid-template-columns:1fr}
+  .cards,.duo{grid-template-columns:1fr}
   .eras{grid-template-columns:1fr}
 }
 @media (max-width:720px){
@@ -137,7 +158,7 @@ footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;pa
   <div class="wrap">
     <a class="brand" href="#top">Yao Wang</a>
     <ul>
-      <li><a href="#proved">Deployed</a></li>
+      <li><a href="#proved">Highlights</a></li>
       <li><a href="#ai">Methods</a></li>
       <li><a href="#arc">Arc</a></li>
       <li><a href="#pubs">Publications</a></li>
@@ -175,30 +196,90 @@ footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;pa
 
 <section id="proved">
   <div class="wrap">
-    <div class="kicker">What I have proved</div>
-    <h2>Deployed, not just published</h2>
-    <p class="lead">Most clinical AI stops at the paper. For a decade I have taken models from raw hospital data to daily clinical use — in continuous hospital production since 2019, and once, all the way to measurably better patient outcomes.</p>
-    <div class="cards">
-      <article class="card">
-        <div class="tag">HEMATOLOGY · A NATIONAL HEMATOLOGY CENTER · IN USE SINCE 2022</div>
-        <h3>From prediction to autonomous intervention</h3>
-        <p>The dynamic daily‑risk model I co‑developed for severe acute graft‑versus‑host disease (daGOAT — <em>Nature Computational Science</em> 2022, co‑first author) became the decision engine of a conditionally autonomous AI system that prescribes preventive treatment after haploidentical transplants — evaluated in a registered clinical trial (NCT05600855) and reported in <em>Nature Communications</em> 2025.</p>
-        <div class="punch">Prediction → intervention → outcome: the loop most clinical AI never closes.</div>
-      </article>
-      <article class="card">
-        <div class="tag">SURGERY · A TOP‑TIER CANCER HOSPITAL &amp; OTHER TERTIARY HOSPITALS · IN PRODUCTION</div>
-        <h3>Risk models inside the surgical workflow</h3>
-        <p>Venous‑thromboembolism risk models built on 80,000+ real‑world surgical records (<em>BMC Med Inform Decis Mak</em> 2022) replaced a long manual checklist with a shorter, better‑discriminating score that clinicians use at the bedside.</p>
-        <div class="punch">Deployed across multiple hospitals — not a single pilot.</div>
-      </article>
-      <article class="card">
-        <div class="tag">PUBLIC HEALTH · A PROVINCIAL CDC · 2021</div>
-        <h3>When the model has to work this week</h3>
-        <p>During a 2021 COVID‑19 outbreak, led on‑site data‑science support for a provincial CDC: case‑trajectory reconstruction, transmission‑dynamics modelling (R<sub>t</sub>) and risk‑area delineation that fed real decisions within days.</p>
-        <div class="punch">Formally recognised by the centre afterwards.</div>
-      </article>
+    <div class="kicker">Highlights</div>
+    <h2>From deployed clinical apps to AI agents</h2>
+    <p class="lead">Most clinical AI stops at the paper. Mine runs in hospital production, and I am now building AI agents for real healthcare decisions, to the same standard.</p>
+    <div class="duo">
+      <div class="col">
+        <h3>Clinical <small>deployed in hospital production</small></h3>
+        <p class="rlead">Models are plentiful; models in clinical use are not.</p>
+        <details class="item">
+          <summary><span class="role-l">Hematology · in clinical use</span><h4>From prediction to autonomous intervention</h4><span class="hl">aGVHD risk model → autonomous preventive prescribing, tested in a clinical trial</span></summary>
+          <div class="body">
+            <div class="tag">HEMATOLOGY · A NATIONAL HEMATOLOGY CENTER · IN CLINICAL USE</div>
+            <ul>
+              <li>Daily‑risk model for severe acute GVHD (daGOAT): <em>Nature Computational Science</em> 2022, co‑first author</li>
+              <li>Became the decision engine of a conditionally autonomous AI that prescribes preventive treatment after haploidentical transplants</li>
+              <li>Evaluated in a registered clinical trial (NCT05600855); reported in <em>Nature Communications</em> 2025</li>
+            </ul>
+            <p class="punch">Prediction → intervention → outcome: the loop most clinical AI never closes.</p>
+          </div>
+        </details>
+        <details class="item">
+          <summary><span class="role-l">Surgery · in production</span><h4>Risk models inside the surgical workflow</h4><span class="hl">VTE scores used at the bedside across multiple hospitals</span></summary>
+          <div class="body">
+            <div class="tag">SURGERY · A TOP‑TIER CANCER HOSPITAL &amp; OTHER TERTIARY HOSPITALS · IN PRODUCTION</div>
+            <ul>
+              <li>Venous‑thromboembolism risk models built on 80,000+ real‑world surgical records (<em>BMC Med Inform Decis Mak</em> 2022)</li>
+              <li>A shorter, better‑discriminating score replaced a long manual checklist</li>
+              <li>In production across multiple hospitals, not a single pilot</li>
+            </ul>
+          </div>
+        </details>
+        <details class="item">
+          <summary><span class="role-l">Public health · 2021</span><h4>When the model has to work this week</h4><span class="hl">On‑site outbreak analytics for a provincial CDC, 2021</span></summary>
+          <div class="body">
+            <div class="tag">PUBLIC HEALTH · A PROVINCIAL CDC · 2021</div>
+            <ul>
+              <li>Led on‑site data‑science support during a 2021 COVID‑19 outbreak</li>
+              <li>Case‑trajectory reconstruction, transmission dynamics (R<sub>t</sub>) and risk‑area delineation that fed decisions within days</li>
+              <li>Formally recognised by the centre afterwards</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="col">
+        <h3>Agent <small>in development</small></h3>
+        <p class="rlead">Intelligence is now abundant; its value is not.</p>
+        <details class="item main">
+          <summary><span class="role-l">The application</span><h4>Evidence‑as‑a‑Service</h4><span class="hl">Agents turn real‑world clinical data into evidence for drug‑development decisions</span></summary>
+          <div class="body">
+            <div class="tag">EARLY DRUG DEVELOPMENT · PROTOTYPE</div>
+            <ul>
+              <li>Ask a clinical question; agents design the study, analyse real‑world patient data and return evidence you can check</li>
+              <li>Worked example: is a kidney complication of severe infection an unmet need worth a new drug?</li>
+              <li>Built on the principle below: agents do the work, people settle the few decisions that matter</li>
+            </ul>
+            <p><a href="https://clinra.ai/showcase/drug-concept-phase" target="_blank" rel="noopener">See the worked example →</a></p>
+          </div>
+        </details>
+        <details class="item">
+          <summary><span class="role-l">Design principle · from my research</span><h4>Delegation takes more than intelligence</h4><span class="hl">The right scenario, discretion and level of abstraction</span></summary>
+          <div class="body">
+            <div class="tag">CLINICAL RESEARCH · 18 PUBLISHED STUDIES · 3 MODELS × 3 CONFIGURATIONS · 2026</div>
+            <ul>
+              <li><strong>The test.</strong> Agents rebuild the patient cohorts of 18 published clinical studies from a raw ICU database; a deterministic scorer recomputes each study's baseline table.</li>
+              <li><strong>Competence barriers are shrinking.</strong> General‑purpose agents are already substantially competent; added context and procedure help or hurt depending on the model.</li>
+              <li><strong>Discretion barriers remain.</strong> Failures sit where a study allows more than one reading. Only an authorized decision settles them.</li>
+              <li><strong>The fix.</strong> Build the right scenario, not just find one: organize the work around the agent so the decisions it will need are stated as conventions before it is handed over. Then find the right discretion, the decisions that change the result, and ask them at the right level of abstraction: neither code nor a question too vague to act on.</li>
+            </ul>
+            <p><a href="https://arxiv.org/abs/2612.05529" target="_blank" rel="noopener">Paper · arXiv 2612.05529</a> (first author) · <a href="https://github.com/HKAI-Sci/clinical-study-reproduction-benchmark" target="_blank" rel="noopener">Benchmark code</a> · <a href="https://huggingface.co/datasets/HKAI-Sci/clinical-study-reproduction-benchmark" target="_blank" rel="noopener">Dataset</a></p>
+          </div>
+        </details>
+        <details class="item">
+          <summary><span class="role-l">Where it started · 2025</span><h4>Teaching AI scientists to recognize novelty</h4><span class="hl">Judging whether a biomedical or computer‑science research idea is new</span></summary>
+          <div class="body">
+            <div class="tag">AI SCIENTISTS · RESEARCH JUDGMENT · 2025</div>
+            <ul>
+              <li>A research agent's first judgment, whether an idea is new, turned into an algorithm</li>
+              <li>Relative Neighbor Density compares an idea's local density with its neighbours'; test sets are built without expert labelling</li>
+              <li>Holds across domains where frontier LLMs degrade: AUROC 0.795 vs 0.597 for the best baseline in cross‑domain evaluation</li>
+            </ul>
+            <p><a href="https://arxiv.org/abs/2503.01508" target="_blank" rel="noopener">Paper · arXiv 2503.01508</a> (first author) · book chapter, 2026</p>
+          </div>
+        </details>
+      </div>
     </div>
-    <p class="foot">ICU · hematology · endocrinology · surgery · infectious disease — 10+ tertiary hospitals · 3 National Key R&amp;D Programs</p>
   </div>
 </section>
 
@@ -206,25 +287,25 @@ footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;pa
   <div class="wrap">
     <div class="kicker">AI‑native</div>
     <h2>Making healthcare data legible to machines</h2>
-    <p class="lead">Real‑world healthcare data is messy, contextual and only partly written down. My methods work has always been about giving machines a faithful structure of it — <strong>first as knowledge graphs, now as grounding and judgment for LLM‑based agents.</strong></p>
+    <p class="lead">Real‑world healthcare data is messy, contextual and only partly written down. My methods work has always been about giving machines a faithful structure of it: <strong>first as knowledge graphs, now as the grounding that lets LLM‑based agents create value in real‑world healthcare.</strong></p>
     <div class="eras">
       <div class="era">
         <div class="when">2018 –</div>
         <h3>Structure</h3>
-        <div class="what">Giving machines a faithful structure of real‑world medical knowledge — from building knowledge graphs out of hospital data to modeling that a fact is valid only in context.</div>
+        <div class="what">Giving machines a faithful structure of real‑world medical knowledge, from building knowledge graphs out of hospital data to modeling that a fact is valid only in context.</div>
         <ul class="works">
           <li><span class="t">Real‑world‑data medical knowledge graph: construction and applications</span><br><span class="v"><em>Artificial Intelligence in Medicine</em>, 2020 · patent ZL201811601675.6</span><span class="award">China Patent Excellence Award 2022 · first inventor</span></li>
           <li><span class="t">A method to learn embeddings of a probabilistic medical knowledge graph</span><br><span class="v"><em>JMIR Medical Informatics</em>, 2020</span></li>
-          <li><span class="t">Quantum knowledge graph: modeling context‑dependent triplet validity</span><br><span class="v">arXiv 2604.23972, 2026 — a medical fact is not simply true or false; it is valid in a context.</span></li>
+          <li><span class="t">Quantum knowledge graph: modeling context‑dependent triplet validity</span><br><span class="v">arXiv 2604.23972, 2026. A medical fact is not simply true or false; it is valid in a context.</span></li>
         </ul>
       </div>
       <div class="era">
         <div class="when">2025 –</div>
         <h3>Grounding</h3>
-        <div class="what">Giving LLM‑based agents what benchmarks cannot: real‑world signal, expert judgment, and the reasoning behind clinical decisions.</div>
+        <div class="what">Giving LLM‑based agents what benchmarks cannot: real‑world signal, expert judgment, and the reasoning behind clinical decisions, so that their work can be trusted in real‑world healthcare.</div>
         <ul class="works">
+          <li><span class="t">Beyond competence: on the delegability of expert work to AI agents</span><br><span class="v">arXiv 2612.05529, 2026. Delegability is a relation among the agent, the task and the person who delegates it.</span></li>
           <li><span class="t">Enabling AI scientists to recognize innovation: a domain‑agnostic algorithm for assessing novelty</span><br><span class="v">arXiv 2503.01508, 2025 · book chapter, 2026</span></li>
-          <li><span class="t">Under review, 2026</span><br><span class="v">On the role of human expertise in agentic AI for clinical research.</span></li>
           <li><span class="t">Doctoral research, Tsinghua (ongoing)</span><br><span class="v">Understanding how clinicians make decisions under uncertainty: reconstructing chains of thought in open‑world medical decisions.</span></li>
         </ul>
       </div>
@@ -262,10 +343,10 @@ footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;pa
       </div>
       <div class="stage">
         <div class="when">2025 –</div>
-        <h3>AI for Science</h3>
+        <h3>AI agents for real healthcare decisions</h3>
         <div class="org">HKAI‑sci, City University of Hong Kong · Tsinghua University</div>
-        <p>Senior Research Fellow at HKAI‑sci; doctoral candidate in Tsinghua's Innovation Leadership Program, in Prof. Xuegong Zhang's group (bioinformatics / computational biology).</p>
-        <p class="take">From predicting what happens to reconstructing why clinicians decide — the same playbook, toward biology.</p>
+        <p>Senior Research Fellow at HKAI‑sci, building clinical research agents (Evidence‑as‑a‑Service) that turn intelligence into healthcare value; doctoral candidate in Tsinghua's Innovation Leadership Program, in Prof. Xuegong Zhang's group (bioinformatics / computational biology).</p>
+        <p class="take">From models in hospital production to agents built to the same standard.</p>
       </div>
     </div>
     <div class="edu">Education: BUPT, B.Eng. &amp; M.Eng. in Telecommunications, 2002–2009</div>
@@ -284,9 +365,10 @@ footer{background:var(--navy);color:#6f83a0;font-size:.8rem;text-align:center;pa
       <li>Chen Y, <b>Wang Y</b>, … Zhou X. Multidimensional dynamic prediction model for hospitalized patients with the omicron variant in China. <em>Infectious Disease Modelling</em>, 2023.<span class="role">co‑first</span> <a href="https://doi.org/10.1016/j.idm.2023.09.003" target="_blank" rel="noopener">doi</a></li>
       <li>Wang P, <b>Wang Y</b>, … Li L. Venous thromboembolism risk assessment of surgical patients in Southwest China using real‑world data. <em>BMC Med Inform Decis Mak</em>, 2022. <a href="https://doi.org/10.1186/s12911-022-01795-9" target="_blank" rel="noopener">doi</a></li>
     </ol>
-    <div class="related"><strong>Related:</strong> Chen J, … Jiang E. Autonomous artificial intelligence prescribing a drug to prevent severe acute graft‑versus‑host disease in HLA‑haploidentical transplants. <em>Nature Communications</em>, 2025 — the clinical system built on paper #1. <a href="https://doi.org/10.1038/s41467-025-62926-0" target="_blank" rel="noopener">doi</a></div>
+    <div class="related"><strong>Related:</strong> Chen J, … Jiang E. Autonomous artificial intelligence prescribing a drug to prevent severe acute graft‑versus‑host disease in HLA‑haploidentical transplants. <em>Nature Communications</em>, 2025: the clinical system built on paper #1. <a href="https://doi.org/10.1038/s41467-025-62926-0" target="_blank" rel="noopener">doi</a></div>
     <h3 class="track">AI methods</h3>
     <ol class="pubs">
+      <li><b>Wang Y</b>, Zhao B, Yan J. Beyond competence: on the delegability of expert work to AI agents: a study in clinical research. arXiv, 2026.<span class="role">first</span> <a href="https://doi.org/10.48550/arXiv.2612.05529" target="_blank" rel="noopener">arXiv</a></li>
       <li><b>Wang Y</b>, et al. Enabling AI scientists to recognize innovation: a domain‑agnostic algorithm for assessing novelty. arXiv, 2025 · book chapter, 2026.<span class="role">first</span> <a href="https://doi.org/10.48550/arXiv.2503.01508" target="_blank" rel="noopener">arXiv</a></li>
       <li><b>Wang Y</b>, Geng Z, Yan J. Quantum knowledge graph: modeling context‑dependent triplet validity. arXiv, 2026.<span class="role">first</span> <a href="https://doi.org/10.48550/arXiv.2604.23972" target="_blank" rel="noopener">arXiv</a></li>
       <li>Li L, Wang P, Yan J, <b>Wang Y</b>, et al. Real‑world data medical knowledge graph: construction and applications. <em>Artificial Intelligence in Medicine</em>, 2020. <a href="https://doi.org/10.1016/j.artmed.2020.101817" target="_blank" rel="noopener">doi</a></li>
